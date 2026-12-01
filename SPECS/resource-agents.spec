@@ -73,7 +73,7 @@
 Name:		resource-agents
 Summary:	Open Source HA Reusable Cluster Resource Scripts
 Version:	4.9.0
-Release:	54%{?rcver:%{rcver}}%{?numcomm:.%{numcomm}}%{?alphatag:.%{alphatag}}%{?dirty:.%{dirty}}%{?dist}.41
+Release:	54%{?rcver:%{rcver}}%{?numcomm:.%{numcomm}}%{?alphatag:.%{alphatag}}%{?dirty:.%{dirty}}%{?dist}.42
 License:	GPLv2+ and LGPLv2+
 URL:		https://github.com/ClusterLabs/resource-agents
 %if 0%{?fedora} || 0%{?centos_version} || 0%{?rhel}
@@ -219,6 +219,7 @@ Patch1021:	RHEL-296302-fix-bundled-pyasn1-CVE-2026-119194.patch
 # https://github.com/pyasn1/pyasn1/commit/4579c469eed10f8516190e88b1c488c5769b882a
 Patch1022:	RHEL-296408-fix-bundled-pyasn1-CVE-2026-119195.patch
 Patch1023:	RHEL-296007-google-use-system-ca-bundle-to-fix-CVEs.patch
+Patch1024:	RHEL-297966-fix-bundled-pyasn1-CVE-2026-119197.patch
 
 Obsoletes:	heartbeat-resources <= %{version}
 Provides:	heartbeat-resources = %{version}
@@ -795,6 +796,7 @@ pushd %{buildroot}/usr/lib/%{name}/%{bundled_lib_dir}
 /usr/bin/patch --no-backup-if-mismatch -p1 --fuzz=0 < %{PATCH1021}
 /usr/bin/patch --no-backup-if-mismatch -p1 --fuzz=0 < %{PATCH1022}
 /usr/bin/patch --no-backup-if-mismatch -p1 --fuzz=0 < %{PATCH1023}
+/usr/bin/patch --no-backup-if-mismatch -p1 --fuzz=0 < %{PATCH1024}
 
 rm gcp/google-cloud-sdk/lib/third_party/certifi/cacert.pem
 rm gcp/google-cloud-sdk/lib/third_party/requests/cacert.pem
@@ -1095,6 +1097,11 @@ ccs_update_schema > /dev/null 2>&1 ||:
 %{_usr}/lib/ocf/lib/heartbeat/OCF_*.pm
 
 %changelog
+* Fri Nov 20 2026 Arslan Ahmad <arahmad@redhat.com> - 4.9.0-54.42
+- bundled pyasn1: fix CVE-2026-119197
+
+  Resolves: RHEL-297966
+
 * Tue Nov 10 2026 Arslan Ahmad <arahmad@redhat.com> - 4.9.0-54.41
 - gcp: use the system CA bundle for bundled Python libraries and
   remove obsolete SDK certificate bundles
