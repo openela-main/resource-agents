@@ -45,7 +45,7 @@
 Name:		resource-agents
 Summary:	Open Source HA Reusable Cluster Resource Scripts
 Version:	4.10.0
-Release:	130%{?rcver:%{rcver}}%{?numcomm:.%{numcomm}}%{?alphatag:.%{alphatag}}%{?dirty:.%{dirty}}%{?dist}
+Release:	130%{?rcver:%{rcver}}%{?numcomm:.%{numcomm}}%{?alphatag:.%{alphatag}}%{?dirty:.%{dirty}}%{?dist}.3
 License:	GPLv2+ and LGPLv2+
 URL:		https://github.com/ClusterLabs/resource-agents
 Source0:	%{upstream_prefix}-%{upstream_version}.tar.gz
@@ -228,6 +228,10 @@ Patch175:	RHEL-191368-db2-avoid-promoting-in-standby_remote_catchup_pending-stat
 Patch176:	RHEL-224062-1-Route-update-destination-parameter-to-non-unique.patch
 Patch177:	RHEL-224062-2-Route-update-destination-description-and-add-warning-message.patch
 Patch178:	RHEL-235788-powervs-subnet-fix-plaintext-token-file-support.patch
+Patch179:	RHEL-188798-powervs-move-ip-add-trusted-profile-support.patch
+Patch180:	RHEL-220709-powervs-move-ip-add-support-for-guaranteed-routes.patch
+Patch181:	RHEL-255533-aws-vpc-route53-fix-multi-active-resource-state-during-probe-action.patch
+Patch182:	RHEL-270680-aws-vpc-move-ip-handling-credentials-output-from-assume-role.patch
 
 # bundled ha-cloud-support libs
 Patch500:	ha-cloud-support-aliyun.patch
@@ -551,6 +555,10 @@ exit 1
 %patch -p1 -P 176
 %patch -p1 -P 177
 %patch -p1 -P 178
+%patch -p1 -P 179
+%patch -p1 -P 180
+%patch -p1 -P 181
+%patch -p1 -P 182
 
 # bundled ha-cloud-support libs
 %patch -p1 -P 500
@@ -885,6 +893,22 @@ rm -rf %{buildroot}/usr/share/doc/resource-agents
 %{_usr}/lib/ocf/lib/heartbeat/OCF_*.pm
 
 %changelog
+* Thu Oct  1 2026 Arslan Ahmad <arahmad@redhat.com> - 4.10.0-130.3
+- aws-vpc-move-ip: fix credential handling from assume-role output
+
+  Resolves: RHEL-270680
+
+* Fri Sep 11 2026 Arslan Ahmad <arahmad@redhat.com> - 4.10.0-130.2
+- aws-vpc-route53: fix multi-active resource state during probe action
+
+  Resolves: RHEL-255533
+
+* Fri Sep  4 2026 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.10.0-130.1
+- powervs-move-ip: add Trusted Profile support
+- powervs-move-ip: add support for guaranteed routes
+
+  Resolves: RHEL-188798, RHEL-220709
+
 * Mon Aug 17 2026 Oyvind Albrigtsen <oalbrigt@redhat.com> - 4.10.0-130
 - powervs-subnet: fix plaintext token file support
 
